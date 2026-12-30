@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Phải trùng tên project trên Cloudflare.
+  "name": "nikon-d610-guide",
+  "compatibility_date": "2026-12-01",
+  // Trang tĩnh: chỉ đăng những gì nằm trong public/.
+  "assets": { "directory": "./public" }
+}

@@ -4,11 +4,15 @@ Trang hướng dẫn chụp ảnh tiếng Việt cho người mới dùng Nikon 
 
 ## Chạy
 
-Mở `index.html` bằng trình duyệt. Không cần cài đặt hay build. Đưa lên hosting tĩnh nào cũng được, chỉ cần một file này. Phông chữ tải từ Google Fonts, không có mạng thì dùng phông của máy.
+Mở `public/index.html` bằng trình duyệt. Không cần cài đặt hay build. Phông chữ tải từ Google Fonts, không có mạng thì dùng phông của máy.
+
+## Đưa lên mạng
+
+Trang chạy trên Cloudflare Workers dạng tĩnh, cấu hình ở `wrangler.jsonc`. Chỉ thư mục `public/` được đăng. Khi kết nối repo với Cloudflare: để trống lệnh build, lệnh deploy là `npx wrangler deploy`.
 
 ## Sửa nội dung
 
-Nội dung nằm trong các mảng ở cuối `index.html`:
+Nội dung nằm trong các mảng ở cuối `public/index.html`:
 
 | Mảng | Nội dung |
 | --- | --- |
