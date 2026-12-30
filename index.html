@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Làm chủ Nikon D610</title>
+<meta name="claude:search" content="Hướng dẫn chụp ảnh tiếng Việt cho Nikon D610, có máy ảnh ảo để kéo khẩu độ, tốc độ, ISO và thấy ảnh đổi ngay. Gồm nhiệm vụ luyện tập, sơ đồ nút bấm, cài đặt lần đầu, công thức theo bối cảnh, bảng chữa lỗi và câu hỏi kiểm tra. Nền vàng, mỗi thông số một màu. Còn gọi là camera simulator, exposure triangle, sổ tay nhiếp ảnh.">
+<meta name="description" content="Học chụp ảnh với Nikon D610: máy ảnh ảo, tam giác phơi sáng, sơ đồ nút, công thức theo bối cảnh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700;800&display=swap">
+<style>
+/* Mỗi thông số giữ đúng một màu trên cả trang: khẩu độ xanh, tốc độ đỏ, ISO tím. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#161511);--ink:light-dark(#16150f,#f4f1e4);--mute:light-dark(#5b584c,#b5b09c);
+--panel:light-dark(#f5f3ea,#232119);--line:light-dark(#d9d5c4,#403d30);
+--f:light-dark(#0a54e0,#8db8ff);--t:light-dark(#c92614,#ff9585);--i:light-dark(#7327e0,#cbabff);--ok:light-dark(#0b7a45,#6fdca4);
+--Y:#ffe100;--K:#16150f;
+--F:#0a4fd6;--T:#c32412;--I:#6a22d0;
+--num:'Barlow Condensed','Arial Narrow',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:44px;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1{font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.015em}
+h2{font-weight:800;font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h3{font-weight:700;font-size:21px;line-height:1.25}
+p{max-width:68ch}b{font-weight:700}
+kbd{font:700 .95em/1.3 var(--num);letter-spacing:.01em;padding:.05em .4em;border-radius:4px;background:var(--ink);color:var(--bg);white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--f);outline-offset:3px}
+.band{padding-block:clamp(40px,5.5vw,76px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto;display:grid;gap:28px}
+.lead{font-size:19px;margin-top:12px}
+.num{font-family:var(--num);font-weight:700;line-height:1}
+.yel{background:var(--Y);color:var(--K)}.pan{background:var(--panel)}
+.fill{color:#fff;--ink:#fff;--bg:#16150f}.fill kbd{background:#fff;color:#16150f}.fill :focus-visible{outline-color:#fff}
+
+/* Thanh mục */
+nav{position:sticky;top:0;z-index:9;background:var(--K);color:#fff}
+nav .in{display:flex;gap:0;overflow-x:auto;padding-inline:max(5vw,16px);max-width:none;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 8px;min-height:44px}
+nav a:hover{color:var(--Y)}
+
+/* Máy ảnh ảo */
+.hero{padding-top:24px}.hero .in{gap:22px}
+.hero .lead{max-width:none;margin-top:8px}
+.sim{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:var(--K);color:#fff;border-radius:14px;overflow:hidden}
+.pic{position:relative;aspect-ratio:3/2;overflow:hidden;background:#000;isolation:isolate}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pic .grain{mix-blend-mode:overlay}
+.read{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px 18px;font:700 25px/1 var(--num)}
+.read svg{width:230px;height:36px;margin-left:auto}
+.ctl{padding:18px 20px;display:grid;gap:12px;align-content:space-between;grid-column:2;grid-row:1/3}
+#lights button{padding-inline:6px;font-size:14px;flex:1 1 0}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;min-height:44px;padding:4px 10px;border:0;border-radius:7px;background:#38362b;color:#fff;font-weight:600;font-size:15px;line-height:1.2}
+.seg button[aria-pressed=true]{background:var(--Y);color:var(--K)}
+.sl{display:grid;grid-template-columns:1fr auto;align-items:end;--c:#fff}
+.sl b{font-size:16px;color:var(--c)}.sl output{font:700 29px/1 var(--num);color:var(--c)}
+.sl small{grid-column:1/-1;font-size:13px;color:#c5c1b0;line-height:1.3}
+.sl input{grid-column:1/-1;width:100%;height:34px;margin:0;appearance:none;background:none;cursor:pointer}
+.sl input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#38362b,var(--c))}
+.sl input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#38362b,var(--c))}
+.sl input::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:6px solid var(--c)}
+.sl input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--c)}
+.sl input:disabled{opacity:.35;cursor:not-allowed}
+.cF{--c:#86b2ff}.cT{--c:#ff8d7c}.cI{--c:#c9a6ff}.cE{--c:#ffe100}
+.sw{display:flex;gap:18px;flex-wrap:wrap}.sw label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600;font-size:15px;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--Y);margin:0;flex:none}
+.say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;min-height:158px}
+.say div{padding:10px 18px;border-top:1px solid #45422f;font-size:15px;line-height:1.4}.say div:nth-child(even){border-left:1px solid #45422f}
+.say b{display:block;font-size:17px;color:var(--c)}
+
+/* Nhiệm vụ */
+.mis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 36px}
+.mis .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mis .seg button{background:#fff;color:var(--K);text-align:left;padding:12px 16px;font-size:18px;align-content:start}
+.mis .seg small{display:block;font-weight:400;font-size:15px;line-height:1.4;margin-top:4px}
+.mis .seg button[aria-pressed=true]{background:var(--K);color:#fff}
+.mis .seg button.done b::after{content:" ✓";color:#0b7a45;font-weight:800}.mis .seg button[aria-pressed=true].done b::after{color:var(--Y)}
+#mbox{grid-column:1/-1;background:#fff;color:var(--K);padding:14px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:4px 32px;border-radius:0 0 14px 14px}
+#mbox[hidden]{display:none}#mbox p{font-size:16px;line-height:1.45}#mbox .chk{display:flex;flex-wrap:wrap;gap:0 24px;font-size:16px}
+.chk li{padding:7px 0 7px 34px;position:relative;font-weight:600}
+.chk li::before{content:"";position:absolute;left:0;top:9px;width:20px;height:20px;border:2px solid var(--K);border-radius:50%}
+.chk li.y::before{background:#0b7a45;border-color:#0b7a45}
+.chk li.y::after{content:"";position:absolute;left:7px;top:13px;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+.btn{display:inline-block;min-height:44px;padding:9px 18px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.th .pic{border-radius:8px}.th .num span{white-space:nowrap}.th .num{font-size:23px;margin-top:10px}.th p{font-size:15px;line-height:1.4;margin-top:5px}
+.vF{color:var(--f)}.vT{color:var(--t)}.vI{color:var(--i)}
+.tri{width:100%;max-width:560px;height:auto;justify-self:center}
+.tri text{font-family:Barlow,sans-serif;font-weight:700}
+.order{counter-reset:o;display:grid;gap:18px}
+.order li{counter-increment:o;padding-left:54px;position:relative}
+.order li::before{content:counter(o);position:absolute;left:0;top:2px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 22px/1 var(--num);background:var(--c,var(--ink));color:var(--n,var(--bg))}
+.tip{padding:18px 22px;border-radius:10px;background:var(--Y);color:var(--K);max-width:none;--ink:#16150f;--bg:#fff}.tip p{max-width:78ch}
+.rows{display:grid;gap:0}.rows li{display:grid;grid-template-columns:minmax(92px,150px) 1fr;gap:18px;padding:11px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);align-items:baseline}
+.rows .num{font-size:25px}
+.dof li{grid-template-columns:62px 1fr 66px;align-items:center}
+.dof i{position:relative;display:block;height:20px;border-radius:4px;background:rgb(255 255 255/.18)}
+.dof i::before{content:"";position:absolute;inset-block:0;left:var(--a);width:var(--w);background:#fff;border-radius:4px}
+.dof i::after{content:"";position:absolute;left:33.33%;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--Y);box-shadow:0 0 0 1.5px #0a4fd6}
+.wh svg,.ir svg{width:100%;height:auto;display:block}
+.wh p,.ir p{font-size:15px;line-height:1.4}.wh .num,.ir .num{font-size:25px;margin:8px 0 4px}
+
+/* Thân máy */
+.map{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+.map svg{width:100%;height:auto;display:block}#top,#back{background:#d6d1c0;border-radius:12px;position:sticky;top:60px}
+.map .hs{cursor:pointer}.map .hs circle{fill:var(--Y);stroke:var(--K);stroke-width:2}.map .hs text{font:700 17px var(--num);fill:var(--K);text-anchor:middle}
+.map .hs.on circle{fill:#fff;stroke:var(--T);stroke-width:5}
+.map .hs:focus-visible{outline:none}.map .hs:focus-visible circle{stroke:#0a54e0;stroke-width:5}
+.keys{columns:1}.keys li{padding:9px 10px 9px 46px;position:relative;font-size:16px;line-height:1.45;border-radius:8px;break-inside:avoid;cursor:pointer}
+.keys li::before{content:attr(data-n);position:absolute;left:8px;top:9px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--Y);color:var(--K);font:700 16px/1 var(--num)}
+.keys li.on{background:var(--Y);color:var(--K)}.keys li.on::before{background:var(--K);color:var(--Y)}
+.keys li.on kbd{background:var(--K);color:#fff}
+
+.set li{border-top:1px solid var(--line)}.set label{display:flex;gap:14px;padding:13px 0;cursor:pointer}.set small{display:block;font-size:15px;color:var(--mute);line-height:1.45}
+.set input{accent-color:var(--ok);margin-top:3px}.set li:has(:checked) b{color:var(--ok)}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;border-radius:12px;overflow:hidden}
+.modes>div{padding:22px;background:var(--panel)}.modes>div.star{background:var(--Y);color:var(--K)}
+.modes .big{font:800 64px/1 Barlow}.modes p{font-size:16px;line-height:1.45;margin-top:8px}
+.vf{background:#2c3a35;border-radius:10px;width:100%;height:auto;display:block}
+
+/* Công thức */
+.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border-radius:12px;overflow:hidden}
+.rec article{background:var(--bg);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.rec .v{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;font:700 24px/1.05 var(--num)}
+.rec .v small{display:block;font:600 13px/1.3 Barlow,sans-serif;margin-bottom:3px}
+.rec p{font-size:15.5px;line-height:1.45}.rec .btn{margin-top:auto;align-self:start;font-size:15px}
+.rec em{font-style:normal;font-weight:700}
+
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}th{font-weight:700}td:first-child{font-weight:700}
+.scroll{overflow-x:auto}
+.hist svg{width:100%;height:auto;display:block}.hist h3{margin:10px 0 4px}.hist p{font-size:16px;line-height:1.45}
+.swp{display:grid;grid-template-columns:1fr 1fr;border-radius:8px;overflow:hidden;font-size:14px;font-weight:700}
+.swp span{height:96px;padding:10px;display:flex;align-items:end;line-height:1.2}
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}
+.quiz fieldset{border:0;padding:0;margin:0}.quiz legend{font-weight:700;font-size:18px;line-height:1.35;padding:0;margin-bottom:10px}
+.quiz button{display:block;width:100%;text-align:left;min-height:44px;margin-bottom:6px;padding:8px 14px;border:2px solid var(--line);border-radius:8px;background:var(--bg);line-height:1.35}
+.quiz button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg));font-weight:700}
+.quiz button.w{border-color:var(--t);text-decoration:line-through}.quiz button:disabled{cursor:default;color:inherit}
+.quiz p{font-size:16px;line-height:1.45}
+footer{background:var(--K);color:#e9e5d3;font-size:15px}footer a{color:var(--Y)}
+
+@media(max-width:1000px){#top,#back{position:static}.rec{grid-template-columns:repeat(2,minmax(0,1fr))}.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.g6{grid-template-columns:repeat(3,minmax(0,1fr))}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.map,.sim{grid-template-columns:minmax(0,1fr)}.ctl{grid-column:auto;grid-row:auto}.say{order:3;min-height:0}.ctl{order:2}#mbox{order:1;border-radius:0}.mis{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.g2,.g3,.quiz,.rec,#mbox{grid-template-columns:minmax(0,1fr)}.g5,.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.read{font-size:21px;gap:6px 14px;padding:10px 14px}.read svg{margin:0;width:100%}.ctl{padding:14px}.say div{padding:11px 13px}.mis .seg{grid-template-columns:repeat(2,minmax(0,1fr))}.mis .seg button{padding:10px 12px}#lights button{flex:1 1 28%}
+/* Ảnh dính trên cùng để vừa kéo vừa nhìn */
+.sim{overflow:visible}.sim .shot{position:sticky;top:44px;z-index:3;background:var(--K);border-radius:14px 14px 0 0;overflow:hidden}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";font-weight:600;color:var(--mute)}.stack td:first-child{font-size:18px}.stack td:first-child::before{content:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Các phần"><div class="in" id="nav"></div></nav>
+<main>
+
+<section class="band yel hero" id="may-ao"><div class="in">
+  <div>
+    <h1>Làm chủ Nikon D610</h1>
+    <p class="lead">Kéo ba thanh bên dưới và nhìn ảnh đổi theo. Kéo sang phải thì ảnh sáng hơn, nhưng mỗi thanh lấy đi của bạn một thứ khác nhau. Hiểu ba cái giá đó là hiểu nhiếp ảnh.</p>
+  </div>
+  <div class="sim" id="sim">
+    <div class="shot">
+      <div class="pic" id="live" role="img" aria-label="Ảnh mô phỏng: cô gái đội nón cầm chong chóng giữa phố đèn lồng"></div>
+      <div class="read" aria-hidden="true"><span id="rT"></span><span id="rF"></span><span id="rI"></span><svg id="meter" viewBox="0 0 230 36"></svg></div>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="lights" role="group" aria-label="Ánh sáng"></div>
+      <div class="seg" id="modes" role="group" aria-label="Chế độ chụp"></div>
+      <label class="sl cF"><b>Khẩu độ</b><output id="oF"></output><input type="range" id="sF"><small id="hF"></small></label>
+      <label class="sl cT"><b>Tốc độ</b><output id="oT"></output><input type="range" id="sT"><small id="hT"></small></label>
+      <label class="sl cI"><b>ISO</b><output id="oI"></output><input type="range" id="sI"><small id="hI"></small></label>
+      <label class="sl cE"><b>Bù sáng</b><output id="oE"></output><input type="range" id="sE" min="-9" max="9"><small id="hE"></small></label>
+      <div class="sw">
+        <label><input type="checkbox" id="auto">ISO tự động</label>
+        <label><input type="checkbox" id="tri">Chân máy</label>
+      </div>
+      <div class="seg" id="lenses" role="group" aria-label="Ống kính"></div>
+    </div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div id="mbox" hidden></div>
+  </div>
+  <div class="mis" id="nhiem-vu">
+    <div style="display:grid;gap:12px;align-content:start"><h2>Sáu nhiệm vụ để thành thạo</h2><p>Bấm một nhiệm vụ, máy ảo sẽ đặt sẵn một tình huống đang sai. Bạn chỉnh tới khi mọi vòng tròn chuyển xanh.</p></div>
+    <div class="seg" id="mlist"></div>
+  </div>
+</div></section>
+
+<section class="band" id="tam-giac"><div class="in">
+  <div class="g2" style="align-items:center">
+    <div style="display:grid;gap:22px">
+      <h2>Ba nút cùng chỉnh độ sáng, mỗi nút có một cái giá</h2>
+      <p>Tưởng tượng bạn hứng nước vào xô. <b class="vF">Khẩu độ</b> là vòi to hay nhỏ. <b class="vT">Tốc độ</b> là mở vòi bao lâu. <b class="vI">ISO</b> là kích cỡ cái xô: ISO cao thì xô bé, ít nước cũng đầy, nhưng nước đục hơn.</p>
+      <p>Ảnh đúng sáng là xô vừa đầy. Có rất nhiều cách làm đầy cùng một cái xô, và chọn cách nào chính là việc của người chụp.</p>
+    </div>
+    <svg class="tri" viewBox="0 0 560 400" role="img" aria-label="Tam giác phơi sáng: khẩu độ đổi độ mờ phông, tốc độ đổi chuyển động, ISO đổi độ hạt">
+      <path d="M280 92 110 318h340Z" fill="var(--Y)"/>
+      <g fill="none" stroke-width="16" stroke-linecap="round"><path d="M280 92 110 318" stroke="var(--F)"/><path d="M110 318h340" stroke="var(--T)"/><path d="M450 318 280 92" stroke="var(--I)"/></g>
+      <text x="280" y="236" text-anchor="middle" font-size="24" fill="#16150f">Độ sáng</text><text x="280" y="264" text-anchor="middle" font-size="24" fill="#16150f">của ảnh</text>
+      <g text-anchor="middle" fill="var(--ink)"><text x="280" y="34" font-size="25" style="fill:var(--f)">Khẩu độ</text><text x="280" y="62" font-size="18" style="font-weight:400">Phông mờ hay nét sâu</text>
+      <text x="118" y="362" font-size="25" style="fill:var(--t)">Tốc độ</text><text x="118" y="389" font-size="18" style="font-weight:400">Đứng hình hay nhòe</text>
+      <text x="442" y="362" font-size="25" style="fill:var(--i)">ISO</text><text x="442" y="389" font-size="18" style="font-weight:400">Ảnh sạch hay hạt</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band fill" id="khau-do" style="background:var(--F)"><div class="in">
+  <div><h2>Khẩu độ: phông mờ hay nét sâu</h2><p class="lead">Lỗ sáng trong ống kính. Số f là mẫu số của phân số, nên số càng nhỏ lỗ càng to: 1/2 cái bánh to hơn 1/8 cái bánh.</p></div>
+  <div class="g6 ir" id="iris"></div>
+  <div class="g2">
+    <div style="display:grid;gap:14px;align-content:start"><h3>Vùng nét dày bao nhiêu?</h3><p>Ống 50mm trên D610, người đứng cách 2 m (vạch vàng). Thanh trắng là phần nhìn thấy nét, từ 1 m bên trái tới 4 m bên phải.</p><ul class="rows dof" id="dof"></ul></div>
+    <div style="display:grid;gap:14px;align-content:start"><h3>Phông mờ do bốn thứ, không chỉ số f</h3>
+      <ul class="rows"><li><b>Số f</b><span>Càng nhỏ càng mờ.</span></li><li><b>Tiêu cự</b><span>Càng dài càng mờ. 85mm dễ xóa phông hơn 35mm.</span></li><li><b>Bạn tới chủ thể</b><span>Càng gần càng mờ.</span></li><li><b>Chủ thể tới phông</b><span>Càng xa càng mờ. Kéo mẫu rời khỏi tường 3 m là khác hẳn.</span></li></ul>
+      <p><b>Trên D610:</b> ở chế độ <kbd>A</kbd> hoặc <kbd>M</kbd>, xoay <b>bánh xe trước</b>. Ống ngắm luôn hiện cảnh ở khẩu mở to nhất, muốn xem vùng nét thật thì giữ nút xem trước độ sâu ở mặt trước máy.</p>
+      <p><b>Bẫy hay gặp:</b> khép quá f/16 làm ảnh mềm đi vì nhiễu xạ. f/8 đến f/11 là vùng nét nhất của phần lớn ống kính.</p></div>
+  </div>
+</div></section>
+
+<section class="band fill" id="toc-do" style="background:var(--T)"><div class="in">
+  <div><h2>Tốc độ: đóng băng hay để nhòe</h2><p class="lead">Thời gian cảm biến hứng sáng. D610 đi từ 1/4000 giây tới 30 giây, thêm Bulb để mở lâu tùy ý. Cùng một chiếc chong chóng quay ba vòng mỗi giây:</p></div>
+  <div class="g6 wh" id="wheels"></div>
+  <div class="g2">
+    <div style="display:grid;gap:14px;align-content:start"><h3>Chủ thể nào cần tốc độ nào</h3><ul class="rows">
+      <li><span class="num">1/2000</span><span>Chim bay, xe đua, nước bắn</span></li><li><span class="num">1/1000</span><span>Thể thao, chó chạy</span></li><li><span class="num">1/500</span><span>Trẻ con chạy nhảy</span></li><li><span class="num">1/250</span><span>Người đang đi bộ</span></li><li><span class="num">1/125</span><span>Người đứng nói chuyện, tạo dáng</span></li><li><span class="num">1/2 – 2 giây</span><span>Thác nước thành dải lụa, cần chân máy</span></li></ul></div>
+    <div style="display:grid;gap:14px;align-content:start"><h3>Hai kiểu nhòe, hai cách chữa</h3>
+      <p><b>Cả ảnh nhòe đều:</b> tay bạn rung. Giữ tốc độ ít nhất bằng <b>1 chia tiêu cự</b>. D610 là full-frame nên không phải nhân hệ số.</p>
+      <ul class="rows"><li><b>24mm</b><span class="num">1/30</span></li><li><b>50mm</b><span class="num">1/50</span></li><li><b>85mm</b><span class="num">1/100</span></li><li><b>200mm</b><span class="num">1/200</span></li></ul>
+      <p>Cảm biến 24 MP soi rất rõ rung tay. Muốn chắc, hãy nhanh gấp đôi con số trên.</p>
+      <p><b>Phông nét, riêng người nhòe:</b> chủ thể di chuyển. Chống rung VR không giúp được, chỉ có tăng tốc độ.</p>
+      <p><b>Trên D610:</b> ở <kbd>S</kbd> hoặc <kbd>M</kbd>, xoay <b>bánh xe sau</b>.</p></div>
+  </div>
+</div></section>
+
+<section class="band fill" id="iso" style="background:var(--I)"><div class="in">
+  <div><h2>ISO: cứu sáng, trả bằng hạt</h2><p class="lead">ISO khuếch đại tín hiệu, không tạo thêm ánh sáng. D610 có ISO gốc 100 đến 6400, mở rộng xuống Lo 1 (tương đương 50) và lên Hi 2 (tương đương 25600).</p></div>
+  <div class="g4 th" id="grains"></div>
+  <div class="g2">
+    <div style="display:grid;gap:14px;align-content:start"><h3>Đừng sợ ISO cao</h3><p>Ảnh hạt vẫn giảm được bằng phần mềm. Ảnh nhòe thì bỏ. Phải chọn một trong hai, hãy <b>tăng ISO</b>.</p><p>Cũng đừng cố chụp tối để giữ ISO thấp rồi kéo sáng ảnh JPEG. Chụp đủ sáng ở ISO cao thường sạch hơn.</p><p>Đánh giá chất lượng ở trên là kinh nghiệm chung với cảm biến full-frame này, không phải số đo của Nikon.</p></div>
+    <div style="display:grid;gap:14px;align-content:start"><h3>Trên D610</h3><p>Giữ nút <kbd>ISO</kbd> (nút dưới cùng bên trái màn hình) rồi xoay <b>bánh xe sau</b> để đổi số. Vẫn giữ nút đó mà xoay <b>bánh xe trước</b> là bật hoặc tắt ISO tự động.</p><p><b>ISO tự động</b> là thứ đáng bật nhất: máy chỉ tăng ISO khi tốc độ sắp xuống dưới mức bạn cho phép. Cách cài nằm ở phần <a href="#cai-dat" style="color:#fff">Cài đặt lần đầu</a>.</p><p><b>Bẫy hay gặp:</b> tối qua chụp ISO 3200, sáng nay ra nắng quên hạ. Mỗi lần bật máy, nhìn ISO trước tiên.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="doi-ngang"><div class="in">
+  <div><h2>Năm tấm sáng bằng nhau, nhìn khác hẳn nhau</h2><p class="lead">Đơn vị chung của cả ba là <b>stop</b> (một nấc): thêm một stop là gấp đôi ánh sáng. Sáng thêm một stop ở nút này, bớt một stop ở nút kia, độ sáng giữ nguyên.</p></div>
+  <div class="g5 th" id="equal"></div>
+  <div class="scroll"><table style="min-width:620px" class="num-t"><caption style="text-align:left;font-weight:700;padding-bottom:6px">Thuộc ba dãy này, mỗi ô cách nhau đúng một stop, càng sang phải càng sáng</caption><tbody id="stops"></tbody></table></div>
+  <p>D610 mặc định nhảy từng 1/3 stop, nên <b>ba tiếng tách của bánh xe bằng một stop</b>. Mở khẩu ba tiếng thì tăng tốc độ ba tiếng, khỏi cần nhẩm số.</p>
+  <div class="g2">
+    <div style="display:grid;gap:18px;align-content:start"><h3>Luôn nghĩ theo thứ tự này</h3><ol class="order">
+      <li style="--c:var(--F);--n:#fff"><b>Khẩu độ: tôi muốn phông thế nào?</b><br>Một người thì f/1.8 đến f/2.8. Nhóm hoặc cảnh rộng thì f/8.</li>
+      <li style="--c:var(--T);--n:#fff"><b>Tốc độ: có gì đang chuyển động?</b><br>Đứng yên thì theo tiêu cự. Chạy nhảy thì từ 1/500.</li>
+      <li style="--c:var(--I);--n:#fff"><b>ISO: còn thiếu bao nhiêu sáng?</b><br>Để ISO gánh phần còn lại, thấp nhất có thể.</li></ol></div>
+    <div style="display:grid;gap:14px;align-content:start"><h3>Khi một thông số chạm trần</h3><ul class="rows">
+      <li><b>Khẩu đã mở hết</b><span>Hạ tốc độ tới mức an toàn, rồi tăng ISO.</span></li>
+      <li><b>ISO đã 6400</b><span>Thêm ánh sáng: lại gần đèn, cửa sổ, bật flash, dùng chân máy.</span></li>
+      <li><b>Đã 1/4000 vẫn cháy</b><span>Hạ ISO về 100, khép khẩu, hoặc gắn kính lọc ND.</span></li>
+      <li><b>Cần chậm mà vẫn cháy</b><span>ISO 100, khép f/16, rồi tới kính lọc ND.</span></li></ul></div>
+  </div>
+</div></section>
+
+<section class="band pan" id="do-sang"><div class="in">
+  <div><h2>Máy đo sáng nghĩ cả thế giới màu xám</h2><p class="lead">Vạch đo về 0 nghĩa là máy cho rằng cảnh sáng trung bình. Cảnh toàn trắng hoặc toàn đen làm nó đoán sai, và bạn phải sửa bằng bù sáng.</p></div>
+  <div class="g3">
+    <div><div class="swp"><span style="background:#a9a9a6;color:#16150f">Máy tự đo: xám xịt</span><span style="background:#f7f7f4;color:#16150f">Bù +1: trắng đúng</span></div><h3 style="margin:12px 0 4px">Áo trắng, tuyết, bãi cát</h3><p>Bù <b>+0.7 đến +1.3</b>. Nghe ngược, nhưng cảnh trắng cần thêm sáng.</p></div>
+    <div><div class="swp"><span style="background:#83827d;color:#fff">Máy tự đo: bạc màu</span><span style="background:#1e1d1a;color:#fff">Bù −1: đen đúng</span></div><h3 style="margin:12px 0 4px">Áo đen, sân khấu tối</h3><p>Bù <b>−0.7 đến −1.3</b>. Tốc độ cũng nhanh lên theo.</p></div>
+    <div><div class="swp"><span style="background:linear-gradient(90deg,#f6d98a 35%,#2a221a 35%);color:#fff;justify-content:end;text-align:right">Mặt tối đen</span><span style="background:linear-gradient(90deg,#fff7dc 35%,#c98e68 35%);color:#16150f;justify-content:end;text-align:right">Mặt đủ sáng</span></div><h3 style="margin:12px 0 4px">Người đứng ngược sáng</h3><p>Bù <b>+1 đến +2</b>, hoặc đo điểm vào mặt. Phông cháy một chút là chấp nhận được.</p></div>
+  </div>
+  <div class="tip"><p><b>Cách bù sáng trên D610:</b> giữ nút <kbd>±</kbd> cạnh nút chụp, xoay bánh xe sau. Mức bù không tự về 0 khi tắt máy, nên chụp xong nhớ trả lại. Ở chế độ M không có ISO tự động, nút này chỉ dịch vạch đo chứ không làm ảnh sáng lên.</p></div>
+  <div class="g3 hist" id="hist"></div>
+  <div class="g3">
+    <div><h3>Matrix (ma trận)</h3><p>Đo cả khung hình. Dùng cho 90% trường hợp, cứ để mặc định ở đây.</p></div>
+    <div><h3>Center-weighted (ưu tiên giữa)</h3><p>Dồn 75% trọng số vào vòng 12 mm ở giữa. Hợp chân dung có phông sáng tối lộn xộn.</p></div>
+    <div><h3>Spot (điểm)</h3><p>Chỉ đo vòng 4 mm, khoảng 1,5% khung hình, ngay tại điểm lấy nét. Hợp ca sĩ trên sân khấu, mặt trăng, người ngược sáng.</p></div>
+  </div>
+  <p>Đổi kiểu đo: giữ nút đo sáng trên đỉnh máy và xoay bánh xe sau.</p>
+</div></section>
+
+<section class="band" id="nut-bam"><div class="in">
+  <div><h2>Biết tay mình đang ở nút nào</h2><p class="lead">Bấm số trên hình để tìm công dụng. Quy tắc chung của D610: <b>giữ một nút, xoay một bánh xe</b>. Hình vẽ giản lược theo sơ đồ trong sách hướng dẫn.</p></div>
+  <div class="map"><svg id="top" viewBox="0 0 640 360" role="group" aria-label="Đỉnh máy D610"></svg><div><h3 style="margin-bottom:8px">Đỉnh máy, nhìn từ phía người chụp</h3><ul class="keys" id="topk"></ul></div></div>
+  <div class="map"><svg id="back" viewBox="0 0 640 440" role="group" aria-label="Lưng máy D610"></svg><div><h3 style="margin-bottom:8px">Lưng máy</h3><ul class="keys" id="backk"></ul></div></div>
+  <div class="g3">
+    <div><h3>Bánh xe trước</h3><p>Nằm dưới ngón trỏ, phía trước tay cầm. Lo <b class="vF">khẩu độ</b>.</p></div>
+    <div><h3>Nút AF-mode</h3><p>Ở tâm cần gạt AF/M, bên trái ngàm ống kính. Giữ rồi xoay bánh sau để đổi AF-S/AF-C, xoay bánh trước để đổi kiểu vùng nét.</p></div>
+    <div><h3>Fn và xem trước độ sâu</h3><p>Hai nút cạnh ngàm phía tay phải. Fn gán được việc riêng ở menu Custom Setting f2.</p></div>
+  </div>
+</div></section>
+
+<section class="band pan" id="cai-dat"><div class="in">
+  <div class="g2">
+    <div style="display:grid;gap:16px;align-content:start"><h2>Cài đặt lần đầu, mười phút dùng cả năm</h2><p class="lead">Đặt vòng chế độ ở <kbd>A</kbd> trước khi vào menu, vì nhiều mục bị khóa ở AUTO và SCENE. Tích từng việc, trang sẽ nhớ giúp bạn trên trình duyệt này.</p>
+    <div class="tip"><p><b>Muốn làm lại từ đầu?</b> Giữ cùng lúc hai nút có chấm xanh lá, <kbd>ISO</kbd> và <kbd>±</kbd>, hơn hai giây. Các thiết lập chụp về mặc định, ảnh trong thẻ không mất.</p></div>
+    <h3>U1 và U2: hai chiếc máy trong một</h3><p>Chỉnh máy xong, vào <b>Setup menu, Save user settings</b> để lưu vào U1 hoặc U2. Gợi ý: <b>U1 cho người đứng yên</b> (A, f/2.8, AF-S, 1 điểm), <b>U2 cho chuyển động</b> (S, 1/800, AF-C, 21 điểm, CH). Khi cần, xoay vòng chế độ một nấc là xong.</p></div>
+    <ul class="set" id="setup"></ul>
+  </div>
+</div></section>
+
+<section class="band" id="che-do"><div class="in">
+  <div><h2>Dùng A cho tám phần mười thời gian</h2><p class="lead">Vòng chế độ có khóa: nhấn giữ nút ở tâm rồi mới xoay.</p></div>
+  <div class="modes">
+    <div class="star"><span class="big">A</span><h3>Bạn chọn khẩu, máy lo tốc độ</h3><p>Chân dung, du lịch, phong cảnh, đời thường. Bật thêm ISO tự động là gần như không bao giờ hỏng ảnh.</p></div>
+    <div><span class="big">S</span><h3>Bạn chọn tốc độ, máy lo khẩu</h3><p>Trẻ con, thể thao, lia máy, thác nước. Nhìn số f: nếu nhấp nháy là máy đã hết cách.</p></div>
+    <div><span class="big">M</span><h3>Bạn chọn cả hai</h3><p>Đêm có chân máy, studio, flash, toàn cảnh ghép. M cộng ISO tự động rất mạnh: khóa khẩu và tốc độ, máy chỉ xoay ISO.</p></div>
+    <div><span class="big">P</span><h3>Máy chọn, bạn được đổi</h3><p>Cần chụp ngay. Xoay bánh sau để đổi cặp khẩu và tốc độ mà độ sáng không đổi.</p></div>
+  </div>
+  <div class="g2"><p><b>AUTO và SCENE</b> chụp được ngay nhưng khóa gần hết quyền chỉnh. Dùng khi đưa máy cho người khác chụp hộ.</p><p><b>Khi nào chuyển sang M?</b> Khi ánh sáng đứng yên mà vạch đo cứ nhảy theo màu áo người qua lại. Chỉnh một lần, cả loạt ảnh sáng đều nhau.</p></div>
+</div></section>
+
+<section class="band pan" id="lay-net"><div class="in">
+  <div><h2>Tự chọn điểm nét, đừng để máy đoán</h2><p class="lead">Mặc định D610 để AF-A và tự chọn vùng nét, nên nó hay bắt vào thứ gần nhất thay vì con mắt bạn muốn. Đổi hai thứ này là ảnh khá lên ngay.</p></div>
+  <div class="map">
+    <div style="display:grid;gap:12px"><svg class="vf" id="vf" viewBox="0 0 600 400" role="img" aria-label="39 điểm lấy nét của D610 dồn về giữa khung"></svg><p style="font-size:15px">39 điểm trong ống ngắm, vị trí vẽ gần đúng. Chín điểm vàng ở giữa là loại chữ thập, bắt nét chắc nhất khi thiếu sáng. Cả cụm dồn về giữa khung, nên chủ thể ở rìa phải khóa nét rồi bố cục lại.</p></div>
+    <div style="display:grid;gap:18px"><ul class="rows">
+      <li><b>AF-S, 1 điểm</b><span>Người tạo dáng, phong cảnh, đồ vật. Nét khóa khi nhấn nửa cò.</span></li>
+      <li><b>AF-C, 9 điểm</b><span>Người đi bộ, chạy theo đường dễ đoán.</span></li>
+      <li><b>AF-C, 21 điểm</b><span>Trẻ con, thú cưng, bóng đá.</span></li>
+      <li><b>AF-C, 39 điểm</b><span>Chim bay, thứ khó giữ trong khung.</span></li>
+      <li><b>3D-tracking</b><span>Máy bám theo màu chủ thể. Kém khi chủ thể trùng màu với phông.</span></li></ul>
+      <ol class="order"><li>Gạt khóa điểm nét quanh cụm phím về dấu chấm, bấm phím hướng để dời điểm. Nhấn <kbd>OK</kbd> để về giữa.</li><li>Đặt điểm lên <b>con mắt gần máy nhất</b>.</li><li>Nhấn nửa cò, đợi chấm tròn sáng trong ống ngắm, nhấn hết.</li></ol></div>
+  </div>
+  <div class="tip"><p><b>Nâng cao, lấy nét bằng ngón cái:</b> vào Custom Setting f4, gán nút AE-L/AF-L thành <b>AF-ON</b>. Từ đó ngón cái lấy nét, ngón trỏ chỉ chụp. Để máy ở AF-C: giữ ngón cái thì bám nét liên tục, nhả ra thì nét đứng yên.</p></div>
+</div></section>
+
+<section class="band" id="ong-kinh"><div class="in">
+  <div class="g2">
+    <div style="display:grid;gap:16px;align-content:start"><h2>Full-frame nghĩa là 50mm đúng bằng 50mm</h2><p>Cảm biến 35,9 × 24 mm dùng trọn góc nhìn ghi trên ống kính. So với máy crop, cùng khung hình thì phông mờ hơn và ảnh thiếu sáng sạch hơn.</p>
+    <p><b>Ống DX vẫn gắn được</b>, nhưng máy sẽ cắt về vùng giữa, còn 3936 × 2624, tức khoảng 10 MP thay vì 24 MP. Nên ưu tiên ống FX.</p>
+    <p><b>Ống AF-D đời cũ vẫn tự lấy nét</b> vì thân D610 có sẵn mô-tơ. Đây là cách rẻ để có ống sáng.</p>
+    <p><b>Ống kit 24-85mm f/3.5-4.5:</b> kéo tới 85mm thì khẩu lớn nhất tự tụt từ f/3.5 xuống f/4.5. Máy không hỏng, ống được thiết kế như vậy.</p></div>
+    <ul class="rows" style="align-content:start"><li><span class="num">24mm</span><span><b>Rộng.</b> Phong cảnh, căn phòng. Đừng để mặt người sát mép khung vì sẽ bị kéo giãn.</span></li><li><span class="num">35mm</span><span><b>Hơi rộng.</b> Đường phố, người trong bối cảnh, quán cà phê.</span></li><li><span class="num">50mm</span><span><b>Tự nhiên.</b> Đời thường, nửa người. Ống f/1.8 nhỏ, rẻ, nên mua đầu tiên.</span></li><li><span class="num">85mm</span><span><b>Hơi xa.</b> Chân dung đẹp nhất, mặt cân đối, phông mờ mịn.</span></li><li><span class="num">200mm</span><span><b>Xa.</b> Thể thao, sân khấu, thú hoang. Tốc độ từ 1/200 trở lên.</span></li></ul>
+  </div>
+</div></section>
+
+<section class="band yel" id="cong-thuc"><div class="in">
+  <div><h2>Công thức theo bối cảnh</h2><p class="lead">Điểm xuất phát, không phải đáp án. Bấm thử để nạp thẳng vào máy ảo, chụp thật một tấm, rồi chỉnh tiếp.</p></div>
+  <div class="rec" id="rec"></div>
+</div></section>
+
+<section class="band" id="chua-loi"><div class="in">
+  <div><h2>Nhìn ảnh hỏng, biết ngay sửa gì</h2></div>
+  <table class="stack"><thead><tr><th>Bạn thấy</th><th>Vì sao</th><th>Sửa thế nào</th></tr></thead><tbody id="fix"></tbody></table>
+</div></section>
+
+<section class="band pan" id="bay-ngay"><div class="in">
+  <div><h2>Bảy ngày cầm máy thật</h2><p class="lead">Mỗi ngày 20 phút, chỉ tập đúng một thứ. Đọc giúp bạn hiểu, tay bấm mới giúp bạn nhớ.</p></div>
+  <div class="g2"><ol class="order" id="d1"></ol><ol class="order" id="d2" style="counter-reset:o 4"></ol></div>
+</div></section>
+
+<section class="band" id="kiem-tra"><div class="in">
+  <div><h2>Tự kiểm tra: tám câu</h2><p class="lead" id="score">Trả lời đúng cả tám là bạn sẵn sàng ra ngoài chụp.</p></div>
+  <div class="quiz" id="quiz"></div>
+</div></section>
+</main>
+<footer class="band"><div class="in"><p>Thông số và tên nút đối chiếu với sách hướng dẫn Nikon D610 (<a href="https://www.manualsdir.com/manuals/431347/nikon-d610.html">bản đọc trực tuyến</a>). Bộ số gợi ý và đánh giá ISO là kinh nghiệm chung. Máy ảo tính độ sáng và độ mờ phông theo công thức quang học, còn mức rung tay và hạt là ước lượng để dễ hình dung. Trang tự làm để học, không phải của Nikon.</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),h=(id,s)=>{$(id).innerHTML=s};
+/* ---------- Thang thông số, mỗi bước 1/3 stop ---------- */
+// i: N=2^(i/6), bắt đầu từ i=5 (f/1.8). j: t=2^(-j/3), từ -15 (30 giây) tới 36 (1/4000). k: ISO=100*2^(k/3).
+const FN=['1.8','2','2.2','2.5','2.8','3.2','3.5','4','4.5','5','5.6','6.3','7.1','8','9','10','11','13','14','16','18','20','22'];
+const TN='30" 25" 20" 15" 13" 10" 8" 6" 5" 4" 3" 2.5" 2" 1.6" 1.3" 1" 1/1.3 1/1.6 1/2 1/2.5 1/3 1/4 1/5 1/6 1/8 1/10 1/13 1/15 1/20 1/25 1/30 1/40 1/50 1/60 1/80 1/100 1/125 1/160 1/200 1/250 1/320 1/400 1/500 1/640 1/800 1/1000 1/1250 1/1600 1/2000 1/2500 1/3200 1/4000'.split(' ');
+const ISO=[100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400];
+const KS=[...ISO.keys(),21,24];
+const fl=i=>'f/'+FN[i-5],tl=j=>TN[j+15],il=k=>k===21?'Hi 1':k===24?'Hi 2':String(ISO[k]);
+const Nv=i=>2**(i/6),tv=j=>2**(-j/3);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const LIGHT=[
+ {n:'Nắng trưa',ev:15,s1:'#4fa9ee',s2:'#d3efff',w:'#f7c63f',w2:'#dc9d22',r:'#a94c2b',g:0,sk:'#eeb48c'},
+ {n:'Bóng râm',ev:12,s1:'#a9bccb',s2:'#e8edec',w:'#e8bb55',w2:'#c5923a',r:'#93503a',g:0,sk:'#e8b08b'},
+ {n:'Chiều muộn',ev:9,s1:'#f08a4b',s2:'#ffe1a6',w:'#e3933a',w2:'#b9682a',r:'#7d3828',g:.45,sk:'#eba678'},
+ {n:'Chạng vạng',ev:6,s1:'#2b3a78',s2:'#e98e77',w:'#a06340',w2:'#74432f',r:'#4b2630',g:.85,sk:'#d99470'},
+ {n:'Phố đêm',ev:4,s1:'#0b1029',s2:'#2b3363',w:'#5d3d3a',w2:'#41292f',r:'#241726',g:1,sk:'#cf8a66'}];
+const LENS=[{n:'50mm f/1.8',f:50,s:1200,a:5,b:24,vr:1},{n:'24-85mm ở 85mm',f:85,s:2000,a:13,b:27,vr:8}];
+
+/* ---------- Quang học ---------- */
+// Đường kính vệt mờ (px trên khung rộng 900) của vật cách D mm khi lấy nét ở s mm.
+const coc=(L,i,D)=>L.f**2/Nv(i)*Math.abs(D-L.s)/(D*(L.s-L.f))/36*900;
+const look=o=>{const L=LENS[o.lens],t=tv(o.j),safe=L.vr/L.f;
+ return{bg:coc(L,o.i,L.s+8000),fg:coc(L,o.i,L.s-450),shake:o.tri||t<=safe*1.08?0:clamp(1.1*t/safe,1.2,26),spin:1080*t,sway:t>1/14?clamp(t*9,.7,11):0,noise:.03*2**((o.k-6)/3.4)}};
+
+/* ---------- Vẽ cảnh ---------- */
+let uid=0;
+const lantern=(x,y,c,g,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${g?`<circle r="62" fill="${c}" opacity="${.28*g}"/>`:''}<path d="M0-44v14M0 26v26" stroke="#5b2a1a" stroke-width="3"/><ellipse rx="29" ry="25" fill="${c}"/><ellipse rx="13" ry="25" fill="#fff" opacity="${.18+.5*g}"/><path d="M-12-26h24M-12 26h24" stroke="#5b2a1a" stroke-width="6"/></g>`;
+const house=(x,w,p,flip)=>`<g transform="translate(${x} 0)"><path d="M0 235h${w}v400H0Z" fill="${p.w}"/><path d="M${flip?0:w*.72} 235h${w*.28}v400h${-w*.28}Z" fill="${p.w2}"/><path d="M-34 246Q${w*.18} 226 ${w*.24} 158H${w*.76}Q${w*.82} 226 ${w+34} 246Z" fill="${p.r}"/>${[.12,.42].map(a=>`<path d="M${w*a} 290h${w*.2}v104h${-w*.2}Z" fill="${p.g>.4?'#ffd37a':'#5f3a26'}"/><path d="M${w*(a+.1)} 290v104" stroke="#3c2418" stroke-width="5"/>`).join('')}<path d="M${w*.2} 440h${w*.38}v200h${-w*.38}Z" fill="#5a3322"/></g>`;
+const flower=(x,y,r,c)=>[0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-r*.62}" rx="${r*.42}" ry="${r*.62}" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join('')+`<circle cx="${x}" cy="${y}" r="${r*.26}" fill="#ffe27a"/>`;
+const blades=(r=1)=>['#e3261b','#ffd400','#0f7be0','#fff'].map((c,n)=>`<g transform="rotate(${n*90}) scale(${r})"><path d="M0 0V-104Q62-88 52-42Z" fill="${c}"/><path d="M0 0 52-42 18-60Z" fill="#000" opacity=".2"/></g>`).join('');
+// Vệt quay: chồng nhiều bản sao của cánh dọc theo góc quét trong lúc màn trập mở.
+const spin=(id,deg)=>{const d=Math.min(deg,360),n=clamp(Math.ceil(d/4),1,48),o=n<2?1:clamp(2.1/n,.09,.8);
+ return Array.from({length:n},(_,a)=>`<use href="#${id}" transform="rotate(${14+(n<2?0:d*a/(n-1)-d/2)})" opacity="${o}"/>`).join('')};
+const blur=(id,x,y=x)=>x<.35&&y<.35?'':`<filter id="${id}" filterUnits="userSpaceOnUse" x="-90" y="-90" width="1080" height="780"><feGaussianBlur stdDeviation="${x.toFixed(2)} ${y.toFixed(2)}"/></filter>`;
+function scene(o){
+ const u='s'+uid++,p=LIGHT[o.l],v=look(o),L={bg:v.bg/3.4,fg:v.fg/3.4},ref=(k,x)=>x<.35?'':`filter="url(#${u}${k})"`;
+ const br=2**(o.err/3/2.2),cs=['#e8322a','#ffb400','#1f9e6e','#f0672b','#3d7fe0','#e64a8c'];
+ return `<svg viewBox="${o.crop||'0 0 900 600'}" preserveAspectRatio="xMidYMid slice" style="filter:brightness(${br.toFixed(3)})" aria-hidden="true"><defs>
+<linearGradient id="${u}g" x2="0" y2="1"><stop stop-color="${p.s1}"/><stop offset=".62" stop-color="${p.s2}"/></linearGradient><g id="${u}w">${blades()}</g>
+${blur(u+'b',L.bg)}${blur(u+'f',L.fg)}${blur(u+'k',v.shake,v.shake*.45)}${blur(u+'m',v.sway,v.sway*.4)}</defs>
+<g ${ref('k',v.shake)}><g ${ref('b',L.bg)}><path d="M-90-90h1080v780H-90Z" fill="url(#${u}g)"/><path d="M280 330h330v360H280Z" fill="${p.w2}"/><path d="M262 340l60-62h250l58 62Z" fill="${p.r}"/>
+${house(-70,350,p,0)}${house(610,370,p,1)}<path d="M-90 575h1080v120H-90Z" fill="${p.g>.8?'#2a2030':'#8d7258'}"/>
+<path d="M-90 40Q250 190 520 92T990 70M-90 150Q180 250 400 190T990 200" fill="none" stroke="#3c2418" stroke-width="3"/>
+${[[30,128],[150,162],[275,170],[640,118],[760,128],[868,120]].map((a,n)=>lantern(a[0],a[1],cs[n],p.g)).join('')}${[[78,246],[212,264],[700,238],[826,248]].map((a,n)=>lantern(a[0],a[1],cs[(n*2+1)%6],p.g,.72)).join('')}</g>
+<g ${ref('m',v.sway)}><path d="M404 290C392 400 398 470 420 512h144C590 470 592 400 578 290Z" fill="#1f1512"/>
+<path d="M318 690C322 540 372 478 452 456h76C612 478 664 540 670 690Z" fill="#0b8478"/><path d="M528 456C612 478 664 540 670 690H560C590 600 575 510 512 470Z" fill="#075f57"/>
+<path d="M460 392h60v66q-30 30-60 0Z" fill="${p.sk}"/><path d="M460 408q34 28 60 4v20q-30 22-60 0Z" fill="#7d3a1f" opacity=".35"/>
+<ellipse cx="490" cy="328" rx="66" ry="84" fill="${p.sk}"/><path d="M512 250C570 268 566 382 494 412 542 372 540 300 512 250Z" fill="#7d3a1f" opacity=".22"/>
+<g fill="none" stroke="#2a1710" stroke-width="5" stroke-linecap="round"><path d="M450 312q14-9 27-2M504 310q14-7 26 2"/><path d="M468 372q22 17 45 0" stroke="#a3271f" stroke-width="7"/><path d="M491 336q-7 14 4 15" stroke-width="3" opacity=".5"/></g>
+<ellipse cx="464" cy="330" rx="7" ry="8.5" fill="#1d100b"/><ellipse cx="517" cy="330" rx="7" ry="8.5" fill="#1d100b"/><circle cx="467" cy="327" r="2.4" fill="#fff"/><circle cx="520" cy="327" r="2.4" fill="#fff"/><g fill="#e5594a" opacity=".3"><circle cx="446" cy="357" r="13"/><circle cx="532" cy="357" r="13"/></g>
+<path d="M430 292Q490 330 552 290V268H430Z" fill="#3a1d10" opacity=".45"/><path d="M490 128 650 268Q490 322 330 268Z" fill="#f3dfae"/><path d="M490 128 650 268Q580 292 500 295Z" fill="#cfae6c"/><path d="M438 174q52 20 104 0M390 216q100 34 200 0M354 247q136 46 272 0" fill="none" stroke="#a98549" stroke-width="2.5"/>
+<path d="M372 640Q272 640 262 494" fill="none" stroke="${p.sk}" stroke-width="42" stroke-linecap="round"/><path d="M400 690Q330 650 344 560" fill="none" stroke="#0b8478" stroke-width="76" stroke-linecap="round"/>
+<path d="M258 268V560" stroke="#7a4a24" stroke-width="9" stroke-linecap="round"/><circle cx="260" cy="488" r="27" fill="${p.sk}"/><path d="M240 478h40M239 492h40M242 505h34" stroke="#7d3a1f" stroke-width="3" opacity=".45"/></g>
+<g transform="translate(258 262)">${spin(u+'w',v.spin)}<circle r="9" fill="#fff"/><circle r="5" fill="#16150f"/></g>
+<g ${ref('f',L.fg)}><path d="M900 690Q800 560 690 640M930 690Q880 520 770 520M-40 690Q40 560 130 610" fill="none" stroke="#2c6b34" stroke-width="12"/>${flower(700,600,48,'#e6317f')}${flower(790,528,56,'#f0559a')}${flower(866,612,60,'#d61f6d')}${flower(66,592,46,'#f0559a')}</g></g></svg>`
+ +(v.noise>.045?`<svg class="grain" style="opacity:${Math.min(.75,v.noise).toFixed(2)}" aria-hidden="true"><filter id="${u}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="2" seed="4"/><feColorMatrix values="2.4 0 0 0 -.7 0 2.4 0 0 -.7 0 0 2.4 0 -.7 0 0 0 0 1"/></filter><rect width="100%" height="100%" filter="url(#${u}n)"/></svg>`:'');
+}
+
+/* ---------- Trạng thái và logic của từng chế độ ---------- */
+const KEY='d610-guide';let mem={};try{mem=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch{}};
+const DEF={l:1,lens:0,mode:'M',i:5,j:31,k:0,e:0,auto:false,tri:false};
+let S={...DEF,...mem.s},M=mem.m??-1;mem.done??={};mem.set??={};
+function solve(s){
+ const L=LENS[s.lens],B=3*LIGHT[s.l].ev;let i=clamp(s.i,L.a,L.b),j=s.j,k=s.auto?0:s.k;const jm=Math.round(3*Math.log2(L.f)),up=need=>{if(s.auto)k=clamp(k+Math.max(0,need),0,18)};
+ const m=s.mode;
+ if(m==='A'){up(jm-(B+k-s.e-i));j=clamp(B+k-s.e-i,-15,36)}
+ if(m==='P'){up(jm+L.a-(B+k-s.e));const T=B+k-s.e;i=clamp(Math.round(15+(T-36)/2),L.a,L.b);if(T-i<jm)i=clamp(T-jm,L.a,L.b);j=clamp(T-i,-15,36)}
+ if(m==='S'){up(j+L.a-(B+k-s.e));i=clamp(B+k-s.e-j,L.a,L.b)}
+ if(m==='M'&&s.auto)k=clamp(i+j+s.e-B,0,18);
+ return{...s,i,j,k,err:B+k-i-j,ev:B};
+}
+const stp=n=>{const a=Math.abs(n),w=Math.floor(a/3),r=['','1/3','2/3'][a%3];return(w||!r?w:'')+(w&&r?' ':'')+r+' stop'};
+const sg=e=>(e>0?'+':e<0?'−':'')+(Math.abs(e)/3).toFixed(1);
+const meter=e=>{const c=115,x=c+clamp(e,-9.5,9.5)*11;return Array.from({length:19},(_,n)=>`<path d="M${c+(n-9)*11} 20v${n%3?-6:-12}" stroke="#fff" stroke-width="${n%3?1.5:2.5}"/>`).join('')+`<g fill="#fff" font-family="Barlow Condensed,sans-serif" font-size="15" font-weight="700"><text x="0" y="17">−</text><text x="222" y="17">+</text></g><path d="M${x} 23l7 12h-14Z" fill="${Math.abs(e)<2?'#6fe0a5':'#ffe100'}"/>`};
+
+const MIS=[
+ {n:'Xóa phông',g:'Chân dung trong bóng râm, đèn lồng phía sau tan thành mảng màu mịn.',s:{l:1,lens:0,mode:'M',i:18,j:21,k:0},c:[['Phông mờ mịn',r=>r.v.bg>20],['Đúng sáng',r=>Math.abs(r.err)<2],['ISO từ 400 trở xuống',r=>r.k<=6]],t:'Mở khẩu về f/1.8 hoặc f/2 trước. Ảnh sẽ dư sáng, nên tăng tốc độ tới khi vạch đo về giữa, khoảng 1/1250.'},
+ {n:'Đóng băng',g:'Chiều muộn, chong chóng quay tít nhưng từng cánh phải sắc.',s:{l:2,lens:0,mode:'M',i:15,j:15,k:0},c:[['Cánh chong chóng đứng hình (1/500 trở lên)',r=>r.j>=27],['Đúng sáng',r=>Math.abs(r.err)<2],['ISO từ 1600 trở xuống',r=>r.k<=12]],t:'Đặt 1/500 trước vì đó là yêu cầu. Mở khẩu hết cỡ. Còn thiếu bao nhiêu thì tăng ISO, khoảng 320 là đủ.'},
+ {n:'Đêm cầm tay',g:'Phố đêm, không có chân máy, ảnh không được rung.',s:{l:4,lens:0,mode:'M',i:12,j:6,k:0,tri:false},c:[['Không rung tay, không dùng chân máy',r=>!r.v.shake&&!r.tri],['Đúng sáng',r=>Math.abs(r.err)<2],['ISO từ 3200 trở xuống',r=>r.k<=15]],t:'Khẩu f/1.8, tốc độ 1/50 (bằng 1 chia tiêu cự 50mm), rồi tăng ISO tới khoảng 1000.'},
+ {n:'Nét từ gần tới xa',g:'Cả hoa phía trước lẫn dãy nhà phía sau đều rõ, ảnh sạch nhất có thể.',s:{l:1,lens:0,mode:'M',i:5,j:31,k:6},c:[['Khẩu từ f/8 đến f/11',r=>r.i>=18&&r.i<=21],['ISO 100',r=>r.k===0],['Đúng sáng',r=>Math.abs(r.err)<2],['Không rung',r=>!r.v.shake]],t:'f/8, ISO 100, 1/60. Muốn khép f/11 thì tốc độ xuống 1/30, lúc đó phải bật chân máy.'},
+ {n:'Vệt quay mềm',g:'Người nét, chong chóng thành vòng tròn mờ đầy chuyển động.',s:{l:1,lens:0,mode:'M',i:9,j:27,k:0,tri:false},c:[['Tốc độ từ 1/30 đến 1/15',r=>r.j>=12&&r.j<=15],['Cả ảnh không rung',r=>!r.v.shake],['Đúng sáng',r=>Math.abs(r.err)<2]],t:'Bật chân máy, đặt 1/15 hoặc 1/30, ISO 100, rồi khép khẩu tới f/16 hoặc f/11 để khỏi cháy.'},
+ {n:'Nắng gắt vẫn mờ phông',g:'Giữa trưa, muốn phông mờ mà không cháy trắng.',s:{l:0,lens:0,mode:'A',i:5,j:36,k:0,auto:false,e:0},c:[['Phông còn mờ rõ',r=>r.v.bg>14],['Đúng sáng',r=>Math.abs(r.err)<2],['ISO 100',r=>r.k===0]],t:'Ở f/1.8 máy cần nhanh hơn 1/4000 nên chịu thua, ảnh cháy. Khép tới khoảng f/2.5 hoặc f/2.8 là vừa, phông vẫn mờ.'}];
+
+const HINT={F:['Máy đang chọn giúp bạn','Bánh xe trước. Sang phải: lỗ to hơn'],T:['Máy đang chọn giúp bạn','Bánh xe sau. Sang phải: mở lâu hơn'],I:['Máy tự chỉnh, trần 6400','Giữ nút ISO + bánh xe sau']};
+const btns=(id,arr,on,fn)=>{h(id,arr.map((a,n)=>`<button type="button" data-n="${n}" aria-pressed="${on(n)}">${a}</button>`).join(''));$(id).onclick=e=>{const b=e.target.closest('button');if(b)fn(+b.dataset.n)}};
+const press=(id,on)=>[...$(id).children].forEach((b,n)=>b.setAttribute('aria-pressed',on(n)));
+const MD=['P','S','A','M'];
+function draw(){
+ const L=LENS[S.lens],r=solve(S);r.v=look(r);const m=S.mode,v=r.v;
+ h('live',scene(r));
+ const T=tl(r.j),F=fl(r.i),I=il(r.k);
+ $('rT').textContent=T;$('rF').textContent=F;$('rI').textContent='ISO '+I;h('meter',meter(r.err));
+ $('oF').textContent=F;$('oT').textContent=T;$('oI').textContent=I;$('oE').textContent=sg(S.e);
+ const f=$('sF'),t=$('sT'),i=$('sI'),e=$('sE');
+ f.min=-L.b;f.max=-L.a;f.value=-r.i;f.disabled=m==='P'||m==='S';
+ t.min=-36;t.max=15;t.value=-r.j;t.disabled=m==='P'||m==='A';
+ i.min=0;i.max=KS.length-1;i.value=KS.indexOf(r.k);i.disabled=S.auto;
+ e.value=S.e;e.disabled=m==='M'&&!S.auto;
+ f.setAttribute('aria-valuetext',F);t.setAttribute('aria-valuetext',T);i.setAttribute('aria-valuetext','ISO '+I);e.setAttribute('aria-valuetext',sg(S.e)+' EV');
+ $('hF').textContent=HINT.F[+!f.disabled];$('hT').textContent=HINT.T[+!t.disabled];$('hI').textContent=HINT.I[+!i.disabled];
+ $('hE').textContent=e.disabled?'Ở M không có ISO tự động, nút này không đổi độ sáng':'Giữ nút ± + bánh xe sau';
+ $('auto').checked=S.auto;$('tri').checked=S.tri;
+ press('lights',n=>n===S.l);press('modes',n=>MD[n]===m);press('lenses',n=>n===S.lens);
+ // Lời giải thích
+ const off=r.err-(m==='M'&&!S.auto?0:S.e),dir=r.err>0?'Dư':'Thiếu';
+ const ex=Math.abs(r.err)<2?['Đúng sáng','Vạch đo nằm giữa.']:Math.abs(off)<1?[dir+' '+stp(r.err),'Do bạn cố ý bù sáng.']:[dir+' '+stp(r.err),m!=='M'||S.auto?'Máy đã chạm giới hạn, trên D610 số sẽ nhấp nháy.':r.err>0?'Kéo một trong ba thanh sang trái.':'Kéo một trong ba thanh sang phải.'];
+ const ap=v.bg>20?['Phông mờ mịn','Vùng nét mỏng, phải đặt nét đúng mắt.']:v.bg>11?['Phông mờ vừa','Còn đoán được phía sau là gì.']:v.bg>5.5?['Phông hơi mềm','Người vẫn tách nhẹ khỏi nền.']:['Nét từ gần tới xa',r.i>24?'Khép quá f/16, ảnh bắt đầu mềm vì nhiễu xạ.':'Hợp phong cảnh và ảnh nhóm.'];
+ const sh=v.shake?['Rung tay','Chậm hơn mức an toàn. Tăng tốc độ hoặc bật chân máy.']:v.sway?['Người cũng nhòe','Không ai đứng yên lâu như vậy được.']:r.j>=27?['Chong chóng đứng hình','Từng cánh sắc nét.']:r.j>=20?['Cánh hơi nhòe','Đủ cho người đứng yên.']:['Chong chóng thành vệt','Người đứng yên vẫn nét.'];
+ const no=r.k<=9?['Ảnh sạch','Phóng to cũng khó thấy hạt.']:r.k<=12?['Hạt rất nhẹ','In ảnh vẫn đẹp.']:r.k<=15?['Bắt đầu thấy hạt','Đăng mạng vẫn tốt.']:r.k<=18?['Hạt rõ','Chi tiết tóc và da giảm, vẫn dùng được.']:['Hạt nặng, màu loang','Chỉ dùng khi thà có ảnh còn hơn không.'];
+ h('say',[['cE',ex],['cF',ap],['cT',sh],['cI',no]].map(([c,a])=>`<div class="${c}"><b>${a[0]}</b>${a[1]}</div>`).join(''));
+ // Nhiệm vụ
+ const q=MIS[M];
+ if(q){const ok=checks(q).map(c=>c[1](r)),all=ok.every(Boolean);if(all)mem.done[M]=1;
+  document.querySelectorAll('#mbox .chk li').forEach((x,n)=>x.classList.toggle('y',ok[n]));
+  $('mwin').textContent=all?'Hoàn thành! Thử tìm một bộ số khác cũng đạt, hoặc sang nhiệm vụ kế tiếp.':''}
+ [...$('mlist').children].forEach((b,n)=>{b.setAttribute('aria-pressed',n===M);b.classList.toggle('done',!!mem.done[n])});
+ mem.s=S;mem.m=M;save();
+}
+const checks=q=>[...q.c,['Vẫn ở '+LIGHT[q.s.l].n.toLowerCase()+', ống '+LENS[q.s.lens].n,r=>r.l===q.s.l&&r.lens===q.s.lens]];
+function mbox(){const q=MIS[M];$('mbox').hidden=!q;if(q)h('mbox',`<div><h3>${q.n}</h3><p>${q.g}</p><details><summary>Xem gợi ý</summary><p>${q.t}</p></details></div><div><ul class="chk">${checks(q).map(c=>`<li>${c[0]}</li>`).join('')}</ul><p id="mwin" style="font-weight:700" aria-live="polite"></p></div>`)}
+const toSim=()=>$('sim').scrollIntoView({block:'start'});
+const set=o=>{S={...S,...o};draw()};
+btns('lights',LIGHT.map(l=>l.n),n=>n===S.l,n=>set({l:n}));
+btns('modes',MD,n=>MD[n]===S.mode,n=>{const r=solve(S);set({mode:MD[n],i:r.i,j:r.j,k:r.k})});
+btns('lenses',LENS.map(l=>l.n),n=>n===S.lens,n=>set({lens:n,i:clamp(S.i,LENS[n].a,LENS[n].b)}));
+btns('mlist',MIS.map(m=>`<b>${m.n}</b><small>${m.g}</small>`),n=>n===M,n=>{M=n;S={...DEF,...MIS[n].s};mbox();draw();toSim()});
+$('sF').oninput=e=>set({i:-e.target.value});$('sT').oninput=e=>set({j:-e.target.value});$('sI').oninput=e=>set({k:KS[e.target.value]});$('sE').oninput=e=>set({e:+e.target.value});
+$('auto').onchange=e=>set({k:solve(S).k,auto:e.target.checked});$('tri').onchange=e=>set({tri:e.target.checked});
+mbox();draw();
+
+/* ---------- Các hình minh họa ---------- */
+const NAV=[['may-ao','Máy ảo'],['nhiem-vu','Nhiệm vụ'],['tam-giac','Tam giác'],['khau-do','Khẩu độ'],['toc-do','Tốc độ'],['iso','ISO'],['doi-ngang','Bù trừ'],['do-sang','Đo sáng'],['nut-bam','Nút bấm'],['cai-dat','Cài đặt'],['che-do','Chế độ'],['lay-net','Lấy nét'],['ong-kinh','Ống kính'],['cong-thuc','Công thức'],['chua-loi','Chữa lỗi'],['bay-ngay','Bảy ngày'],['kiem-tra','Kiểm tra']];
+h('nav',NAV.map(a=>`<a href="#${a[0]}">${a[1]}</a>`).join(''));
+const iris=i=>{const R=70*1.78/Nv(i),pt=(a,r)=>`${(90+r*Math.cos(a)).toFixed(1)} ${(90+r*Math.sin(a)).toFixed(1)}`,A=[0,1,2,3,4,5,6].map(n=>n*2*Math.PI/7-Math.PI/2);
+ return `<svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="86" fill="#0b1226"/><circle cx="90" cy="90" r="78" fill="#33415f"/>${A.map(a=>`<path d="M${pt(a,R)}L${pt(a+.95,78)}" stroke="#0b1226" stroke-width="3"/>`).join('')}<path d="M${A.map(a=>pt(a,R)).join('L')}Z" fill="#fff6c9" stroke="#fff6c9" stroke-width="5" stroke-linejoin="round"/></svg>`};
+h('iris',[[5,'Một người, phông tan hết, thiếu sáng'],[9,'Chân dung an toàn hơn, còn đủ hai mắt'],[12,'Hai người, đồ ăn, nửa người'],[15,'Người và bối cảnh, một hàng người'],[18,'Nhóm nhiều hàng, đường phố'],[21,'Phong cảnh nét sâu']].map(a=>`<div>${iris(a[0])}<div class="num">${fl(a[0])}</div><p>${a[1]}</p></div>`).join(''));
+h('dof',[5,9,12,15,18,24].map(i=>{const H=2500/(Nv(i)*.03)/1000,n=2*H/(H+2),f=2*H/(H-2),w=f-n;return `<li><span class="num">${fl(i)}</span><i style="--a:${((n-1)/3*100).toFixed(1)}%;--w:${(w/3*100).toFixed(1)}%"></i><b>${w<1?Math.round(w*100)+' cm':w.toFixed(1).replace('.',',')+' m'}</b></li>`}).join(''));
+h('wheels',[30,24,18,15,12,6].map((j,n)=>`<div><svg viewBox="-120 -120 240 240" aria-hidden="true"><defs><g id="wh${n}">${blades()}</g></defs><circle r="118" fill="#5e0f07"/>${spin('wh'+n,1080*tv(j))}<circle r="8" fill="#fff"/></svg><div class="num">${tl(j)}</div><p>${['Đóng băng hẳn','Gần như đứng','Nhòe nhẹ ở đầu cánh','Thấy rõ đang quay','Vệt mềm','Thành đĩa tròn'][n]}</p></div>`).join(''));
+const pic=o=>`<div class="pic">${scene({l:1,lens:0,err:0,tri:true,k:0,...o})}</div>`;
+h('grains',[[0,'100 – 800','Sạch. Vùng nên ở lại khi còn đủ sáng.'],[12,'1600 – 3200','Hạt mịn, vẫn in đẹp. Dùng thoải mái trong nhà.'],[18,'6400','Hạt rõ, chi tiết giảm. Trần hợp lý cho ISO tự động.'],[24,'Hi 1 – Hi 2','Hạt nặng, màu loang. Tránh nếu còn cách khác.']].map(a=>`<div>${pic({l:3,i:9,j:27,k:a[0],crop:'350 200 300 200'})}<div class="num">${a[1]}</div><p>${a[2]}</p></div>`).join(''));
+h('equal',[[5,31,0,'Phông tan, chong chóng đứng. Cho chân dung.'],[12,24,0,'Cân bằng. Cho đời thường.'],[18,18,0,'Phông rõ dần. Cho nhóm người.'],[24,12,0,'Nét sâu, chong chóng thành vệt. Phải có chân máy.'],[24,27,15,'Nét sâu mà vẫn đứng hình, trả giá bằng hạt.']].map(a=>`<div>${pic({i:a[0],j:a[1],k:a[2]})}<div class="num"><span class="vF">${fl(a[0])}</span> &nbsp;<span class="vT">${tl(a[1])}</span> &nbsp;<span class="vI">ISO ${il(a[2])}</span></div><p>${a[3]}</p></div>`).join(''));
+h('stops',[['Khẩu độ','F',['f/16','f/11','f/8','f/5.6','f/4','f/2.8','f/2','f/1.4']],['Tốc độ','T',['1/1000','1/500','1/250','1/125','1/60','1/30','1/15','1/8']],['ISO','I',['100','200','400','800','1600','3200','6400','Hi 1']]].map(r=>`<tr><td class="v${r[1]}">${r[0]}</td>${r[2].map(x=>`<td class="num" style="font-size:22px">${x}</td>`).join('')}</tr>`).join(''));
+const hist=pts=>`<svg viewBox="0 0 300 120" aria-hidden="true"><path d="M0 0h300v120H0Z" fill="#16150f"/><path d="M100 0v120M200 0v120" stroke="#4a4738"/><path d="M0 120${pts}L300 120Z" fill="#ffe100"/></svg>`;
+h('hist',[['L0 20C10 25 30 60 60 85S140 118 300 120','Dồn mép trái: thiếu sáng','Vùng tối mất chi tiết. Bù cộng, mở khẩu hoặc tăng ISO.'],['C40 118 70 100 110 55S165 20 195 55 250 116 300 120','Nằm gọn trong khung: tốt','Hình dạng ngọn núi ra sao cũng được, miễn hai mép không bị cắt cụt.'],['C120 119 180 108 230 78S285 25 300 12','Dồn mép phải: cháy sáng','Vùng trắng mất hẳn, không cứu được. Bù trừ. Bật cảnh báo cháy sáng để thấy vùng nhấp nháy.']].map(a=>`<div>${hist(a[0])}<h3>${a[1]}</h3><p>${a[2]}</p></div>`).join(''));
+
+/* ---------- Thân máy ---------- */
+const hs=(n,x,y)=>`<g class="hs" role="button" tabindex="0" data-n="${n}" aria-label="Nút số ${n}"><circle cx="${x}" cy="${y}" r="15"/><text x="${x}" y="${y+6}">${n}</text></g>`;
+const knob=(x,y,r,c='#3a382f')=>`<circle cx="${x}" cy="${y+3}" r="${r}" fill="#000" opacity=".5"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const TOP=[['Nút chụp và cần nguồn','Nhấn nửa cò để lấy nét và đo sáng, nhấn hết để chụp. Vặn cần quá nấc ON để sáng đèn màn hình đỉnh.'],['Nút ± bù sáng','Giữ, xoay bánh sau. Số dương làm ảnh sáng hơn, số âm làm tối đi.'],['Nút đo sáng','Giữ, xoay bánh sau để chọn Matrix, Center-weighted hoặc Spot.'],['Nút quay phim','Chỉ quay được khi đang bật xem trực tiếp ở nấc phim.'],['Màn hình đỉnh','Đọc nhanh tốc độ, khẩu độ, ISO, số ảnh còn lại.'],['Vòng chế độ','Nhấn khóa ở tâm rồi xoay: AUTO, SCENE, P, S, A, M, U1, U2.'],['Vòng kiểu chụp','Nằm dưới vòng chế độ, có khóa riêng. S một tấm, CL chậm, CH tối đa 6 hình/giây, Q và Qc êm hơn, hẹn giờ, điều khiển, MUP khóa gương.']];
+h('top',`<path d="M190 0h200l10 96H180Z" fill="#26241d"/><path d="M200 0h180l4 40H196Z" fill="#33312a"/><path d="M196 62h188" stroke="#ffe100" stroke-width="5"/>
+<path d="M28 150Q30 108 76 104L176 96Q206 84 214 84h152q10 0 40 12l70 4Q486 60 530 58h48q38 2 40 44l4 130q0 54-46 62L80 304Q32 300 28 256Z" fill="#23221c"/><path d="M28 230Q200 262 622 214v18q0 54-46 62L80 304Q32 300 28 256Z" fill="#17160f"/>
+<path d="M222 92h136l26 150q-94 34-188 0Z" fill="#2f2d25"/><path d="M252 156h76v70h-76Z" fill="#8f8c80"/><path d="M262 166h56v60h-56Z" fill="#3a382f"/><text x="290" y="128" text-anchor="middle" fill="#fff" font-family="Barlow,sans-serif" font-weight="800" font-size="20">D610</text>
+${knob(112,196,70)}${knob(112,196,52,'#4b483c')}${knob(112,196,17,'#23221c')}<g fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15" text-anchor="middle">${['A','M','U1','U2','AUTO','SCN','P','S'].map((c,n)=>{const a=(n*45-90)*Math.PI/180;return `<text x="${112+36*Math.cos(a)}" y="${201+36*Math.sin(a)}">${c}</text>`}).join('')}</g>
+<rect x="428" y="176" width="150" height="82" rx="8" fill="#0e0d09"/><rect x="436" y="184" width="134" height="66" rx="4" fill="#a9b59a"/><g fill="#16150f" font-family="Barlow Condensed,sans-serif" font-weight="700"><text x="446" y="212" font-size="25">250</text><text x="520" y="212" font-size="25">f4</text><text x="446" y="240" font-size="17">ISO 100</text></g>
+${knob(552,92,30,'#4b483c')}${knob(552,92,18,'#c9c6ba')}${knob(470,142,11,'#b3261a')}${knob(516,148,12)}${knob(562,150,12)}<path d="M492 292h92l-6 24q-40 10-80 0Z" fill="#4b483c"/><path d="M502 294l2 22M516 294l1 24M530 294v24M544 294v24M558 294l-1 23M572 294l-3 21" stroke="#17160f" stroke-width="3"/>
+<text x="538" y="346" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="17" fill="#16150f">Bánh xe sau</text>
+${hs(1,600,82)}${hs(2,592,150)}${hs(3,520,120)}${hs(4,440,142)}${hs(5,503,226)}${hs(6,112,196)}${hs(7,50,250)}`);
+const BACK=[['Xem ảnh và xóa','Nút tam giác để xem lại. Nút thùng rác bấm hai lần để xóa.'],['MENU','Vào toàn bộ cài đặt.'],['Picture Control','Đổi kiểu màu JPEG: Standard, Portrait, Landscape. Đang xem ảnh thì thành nút Retouch.'],['WB','Cân bằng trắng: giữ, xoay bánh sau. Đang xem ảnh thì khóa ảnh khỏi bị xóa.'],['QUAL','Chất lượng ảnh: giữ, xoay bánh sau để chọn RAW hoặc JPEG. Đang xem ảnh thì phóng to.'],['ISO','Giữ, xoay bánh sau đổi ISO, xoay bánh trước bật tắt ISO tự động.'],['Núm chỉnh độ cận','Xoay tới khi chữ trong ống ngắm thật rõ. Mắt cận nên làm đầu tiên.'],['AE-L/AF-L','Khóa sáng và khóa nét. Có thể đổi thành AF-ON.'],['Bánh xe sau','Lo tốc độ, và là bánh bạn xoay khi giữ hầu hết các nút.'],['Cụm phím hướng và OK','Dời điểm lấy nét. Vành khóa quanh nó gạt về L là đứng yên.'],['Lv','Xem trực tiếp trên màn hình, có cần gạt chọn chụp ảnh hay quay phim.'],['info','Hiện mọi thông số lên màn hình lớn.']];
+h('back',`<path d="M26 112Q30 74 74 70l130-10Q218 14 252 12h110q34 2 48 48l146 4q58 4 60 56l4 250q0 50-48 52H74q-46-2-48-52Z" fill="#23221c"/><path d="M500 180Q610 170 618 230l2 140q0 50-48 52h-72Z" fill="#17160f"/>
+<rect x="236" y="34" width="142" height="76" rx="16" fill="#0c0b08"/><rect x="258" y="48" width="98" height="48" rx="6" fill="#4c5f58"/>
+<rect x="116" y="136" width="352" height="254" rx="10" fill="#0c0b08"/><rect x="132" y="150" width="320" height="214" rx="3" fill="#3b4a45"/><path d="M132 330l90-90 66 62 50-44 114 92v14H132Z" fill="#2a3632"/><circle cx="390" cy="200" r="20" fill="#ffe100"/><text x="292" y="383" text-anchor="middle" fill="#c9c6ba" font-family="Barlow,sans-serif" font-weight="700" font-size="14">Nikon</text>
+${knob(92,104,14)}${knob(140,104,14)}<path d="M87 97l12 7-12 7Z" fill="#fff"/><path d="M134 100h12M136 103l1 9h6l1-9" stroke="#b9e0ff" fill="none" stroke-width="2.4"/>
+${[164,214,264,314,364].map(y=>knob(76,y,15)).join('')}${knob(400,70,11)}${knob(454,92,15)}<path d="M506 66h84l4 20q-46 8-92 0Z" fill="#4b483c"/><path d="M518 67l-1 21M534 67v22M550 67v22M566 67v22M580 67l2 20" stroke="#17160f" stroke-width="3"/>
+${knob(544,206,50)}${knob(544,206,34,'#4b483c')}${knob(544,206,13,'#23221c')}<path d="M544 160l7 9h-14ZM544 252l7-9h-14ZM498 206l9-7v14ZM590 206l-9-7v14Z" fill="#fff"/>
+${knob(520,316,24)}${knob(520,316,12,'#4b483c')}<text x="520" y="321" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="13">Lv</text>${knob(506,382,13)}
+${hs(1,116,72)}${[2,3,4,5,6].map((n,a)=>hs(n,76,164+50*a)).join('')}${hs(7,412,46)}${hs(8,454,122)}${hs(9,550,46)}${hs(10,544,206)}${hs(11,562,316)}${hs(12,542,382)}`);
+const wire=(svg,ul,D)=>{h(ul,D.map((d,n)=>`<li data-n="${n+1}"><b>${d[0]}.</b> ${d[1]}</li>`).join(''));
+ const go=e=>{const n=e.target.closest('[data-n]')?.dataset.n;if(n)for(const x of[...$(svg).querySelectorAll('.hs'),...$(ul).children])x.classList.toggle('on',x.dataset.n===n)};
+ $(svg).onclick=go;$(ul).onclick=go;$(svg).onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}}};
+wire('top','topk',TOP);wire('back','backk',BACK);
+// 39 điểm: ba cột giữa có 5 hàng, bốn cột mỗi bên có 3 hàng.
+{const p=[];for(let c=-5;c<=5;c++)for(let r=-2;r<=2;r++)if(Math.abs(r)<2||Math.abs(c)<2)p.push([c,r]);
+h('vf',`<path d="M0 290Q160 230 320 280T600 262V400H0Z" fill="#22302b"/><circle cx="352" cy="172" r="52" fill="#d99c78"/><path d="M248 400q8-140 104-152 98 12 106 152Z" fill="#7b3f35"/><path d="M296 168q4-66 58-66t56 66q-20-34-56-32-40 0-58 32Z" fill="#1c120e"/><circle cx="332" cy="176" r="5" fill="#1c120e"/><circle cx="370" cy="176" r="5" fill="#1c120e"/>`+p.map(([c,r])=>{const x=300+c*27,y=200+r*27,on=c===1&&r===-1;return `<rect x="${x-8}" y="${y-8}" width="16" height="16" rx="2" fill="none" stroke="${on?'#ff4a36':Math.abs(c)<2&&Math.abs(r)<2?'#ffe100':'#fff'}" stroke-width="${on?4:2}"/>`}).join(''))}
+
+/* ---------- Dữ liệu chữ ---------- */
+const SET=[['Chỉnh núm độ cận','Nhìn vào ống ngắm, xoay tới khi chữ số sắc nét.'],['Image quality: NEF (RAW) + JPEG fine','Shooting menu. JPEG để gửi ngay, RAW để cứu ảnh sau này.'],['Role played by card in Slot 2: Backup','Shooting menu. Hai thẻ ghi song song, hỏng một thẻ vẫn còn ảnh.'],['Auto ISO sensitivity control: On','Shooting menu, ISO sensitivity settings. Maximum sensitivity 6400, Minimum shutter speed Auto. Nhấn phím phải ở Auto để kéo về phía Faster một nấc nếu tay hay rung.'],['Bỏ AF-A, chọn AF-S và Single-point','Giữ nút AF-mode ở cần gạt AF/M: bánh sau chọn AF-S, bánh trước chọn 1 điểm.'],['Bật lưới trong ống ngắm','Custom Setting d2. Giữ đường chân trời thẳng.'],['Bật cảnh báo cháy sáng','Playback menu, Playback display options, tích Highlights. Vùng cháy sẽ nhấp nháy khi xem lại.'],['White balance: Auto','Giữ nút WB, xoay bánh sau. Chụp RAW thì sửa sau không mất chất lượng.'],['Kiểm tra ngày giờ','Setup menu, Time zone and date. Để tìm lại ảnh dễ hơn.'],['Format thẻ trong máy','Setup menu, Format memory card. Chép hết ảnh ra trước vì bước này xóa sạch thẻ.']];
+h('setup',SET.map((s,n)=>`<li><label><input type="checkbox" id="set${n}" ${mem.set[n]?'checked':''}><span><b>${s[0]}</b><small>${s[1]}</small></span></label></li>`).join(''));
+$('setup').onchange=e=>{mem.set[e.target.id.slice(3)]=e.target.checked;save()};
+const REC=[
+ ['Chân dung ngoài trời','A','f/1.8 – f/2.8','1/250 trở lên','Auto','AF-S, 1 điểm vào mắt. Ống 50 hoặc 85mm.','Tìm bóng râm, cho mẫu đứng xa phông ít nhất 3 m.',{l:1,lens:0,mode:'A',i:6,auto:true}],
+ ['Trong nhà buổi tối','A','f/1.8 – f/2.8','1/50 – 1/125','Auto, trần 6400','AF-S, dùng điểm giữa cho chắc nét.','Cho người quay mặt về phía đèn. Bật hết đèn trong phòng.',{l:3,lens:0,mode:'A',i:5,auto:true}],
+ ['Trẻ con, thú cưng','S','Máy chọn','1/500 – 1/1000','Auto','AF-C, 21 điểm, kiểu chụp CH.','Hạ máy xuống ngang tầm mắt. Bấm từng loạt ngắn.',{l:1,lens:0,mode:'S',j:29,auto:true}],
+ ['Phong cảnh','A','f/8 – f/11','1/60 trở lên','100','AF-S, lấy nét vào khoảng một phần ba cảnh.','Chụp sáng sớm hoặc chiều muộn, thêm một vật ở tiền cảnh.',{l:1,lens:0,mode:'A',i:18,k:0,auto:false}],
+ ['Ảnh nhóm','A','f/5.6 – f/8','1/125 trở lên','Auto','AF-S, vào mặt người ở hàng trước.','Xếp ít hàng, đứng sát nhau. Chụp ít nhất năm tấm vì luôn có người nhắm mắt.',{l:1,lens:0,mode:'A',i:15,auto:true}],
+ ['Đường phố','M','f/5.6 – f/8','1/250 trở lên','Auto','AF-S, 1 điểm. Ống 35 hoặc 50mm.','Khóa khẩu và tốc độ, để ISO tự động lo phần sáng. Dùng Qc cho êm.',{l:1,lens:0,mode:'M',i:15,j:24,auto:true}],
+ ['Phố đêm có chân máy','M','f/8 – f/11','2 – 15 giây','100','AF-S vào biển hiệu sáng, rồi gạt sang M.','Tắt VR, hẹn giờ 2 giây hoặc dùng MUP. Đèn xe sẽ thành vệt dài.',{l:4,lens:0,mode:'M',i:18,j:-6,k:0,auto:false,tri:true}],
+ ['Thác nước, suối','S','Máy chọn','1/2 – 2 giây','100','AF-S vào tảng đá, có chân máy.','Trời râm mới đủ tối. Trời nắng thì cần kính lọc ND.',{l:2,lens:0,mode:'S',j:3,k:0,auto:false,tri:true}],
+ ['Thể thao, sân vận động','S','Máy chọn','1/1000 trở lên','Auto','AF-C, 9 hoặc 21 điểm, CH.','Ống 70-200mm trở lên. Giữ nửa cò bám theo trước khi bấm.',{l:1,lens:1,mode:'S',j:30,auto:true}],
+ ['Lia máy theo xe','S','Máy chọn','1/30 – 1/60','100','AF-C, 9 điểm, CH.','Xoay hông đều theo xe, bấm khi vẫn đang xoay. Mười tấm được một là bình thường.',null],
+ ['Món ăn, quán cà phê','A','f/2.8 – f/4','1/60 trở lên','Auto','AF-S, vào phần gần máy nhất.','Ngồi cạnh cửa sổ, tắt flash. Xoay đĩa cho sáng chiếu từ một bên.',{l:2,lens:0,mode:'A',i:9,auto:true}],
+ ['Flash cóc trong phòng','M','f/4','1/60 – 1/200','400 – 800','AF-S. Bấm nút tia sét để bật đèn.','Không vượt quá 1/200. Ở ISO 400, f/4 đèn với tới khoảng 6 m. Tháo loa che nắng để khỏi có bóng.',null]];
+h('rec',REC.map((r,n)=>`<article><h3>${r[0]}</h3><div class="v"><span class="vF"><small>Khẩu độ</small>${r[2]}</span><span class="vT"><small>Tốc độ</small>${r[3]}</span><span class="vI"><small>ISO</small>${r[4]}</span></div><p><em>Chế độ ${r[1]}.</em> ${r[5]}</p><p>${r[6]}</p>${r[7]?`<button type="button" class="btn" data-r="${n}">Thử trong máy ảo</button>`:''}</article>`).join(''));
+$('rec').onclick=e=>{const n=e.target.dataset.r;if(n){M=-1;mbox();S={...DEF,...REC[n][7]};draw();toSim()}};
+document.querySelectorAll('.rec article').forEach(a=>a.style.color='var(--ink)');
+const FIX=[['Cả ảnh nhòe','Rung tay, tốc độ quá chậm','Nhanh hơn 1 chia tiêu cự, bật VR, ép khuỷu tay vào sườn'],['Phông nét, người nhòe','Chủ thể di chuyển','1/250 cho người đi, 1/500 cho người chạy'],['Phông nét, mặt mờ nhưng không có vệt','Điểm nét rơi ra sau','1 điểm đặt vào mắt, khép về f/2.8'],['Một mắt nét, một mắt mờ','Vùng nét quá mỏng','Khép về f/2.8 đến f/4, hoặc cho mẫu quay thẳng mặt'],['Trắng xóa','Dư sáng, ISO còn cao, bù sáng còn dương','ISO 100, xem lại mức bù, tăng tốc độ'],['Người tối đen, phông sáng','Ngược sáng','Bù +1 đến +2, đo điểm vào mặt, hoặc bật flash'],['Lấm tấm hạt','ISO cao hoặc kéo sáng ảnh thiếu sáng','Mở khẩu, thêm đèn, chụp đủ sáng ngay từ đầu'],['Ngả vàng hoặc xanh','Cân bằng trắng sai','Đổi WB theo loại đèn, hoặc sửa trên file RAW'],['Đốm đen mờ luôn ở một chỗ','Bụi trên cảm biến','Chụp trời trong ở f/16 để soi. Chạy Clean image sensor trong Setup menu, không hết thì mang ra tiệm'],['Ảnh chỉ còn 10 MP, hoặc bốn góc tối đen','Đang gắn ống DX hoặc chọn vùng ảnh DX','Xem mục Image area trong Shooting menu, dùng ống FX'],['Bấm mà máy không chụp','Chưa bắt được nét ở AF-S, thẻ đầy, ống AF-D chưa khóa ở số f lớn nhất','Dời điểm nét sang chỗ có viền rõ, xem thẻ, xoay vòng khẩu của ống AF-D về số lớn nhất']];
+h('fix',FIX.map(r=>`<tr><td>${r[0]}</td><td data-l="Vì sao">${r[1]}</td><td data-l="Sửa">${r[2]}</td></tr>`).join(''));
+const DAY=[['Cầm máy và nút bấm','Đổi ISO, bù sáng, điểm nét mà không rời mắt khỏi ống ngắm. Lặp tới khi tay tự nhớ.'],['Chỉ khẩu độ','Chế độ A. Chụp một cái cốc ở f/1.8, 2.8, 4, 5.6, 8, 11 rồi so phông.'],['Chỉ tốc độ','Chế độ S. Chụp quạt đang quay hoặc nước chảy ở 1/1000, 1/250, 1/60, 1/15.'],['Chỉ ISO','Tối trong nhà, chụp cùng một góc từ ISO 100 tới 6400. Phóng to, tự tìm mức bạn chịu được.'],['Đo sáng và bù sáng','Chụp áo trắng, áo đen, người ngược sáng. Mỗi cảnh ba tấm: −1, 0, +1.'],['Toàn bộ bằng M','Đi dạo một giờ. Mỗi cảnh nói thành lời: khẩu vì sao, tốc vì sao, ISO bao nhiêu.'],['Một bộ ảnh thật','Rủ một người bạn, chụp 30 phút, chọn đúng năm tấm. Xem lại thông số từng tấm.']];
+const li=d=>`<li><b>${d[0]}</b><br>${d[1]}</li>`;h('d1',DAY.slice(0,4).map(li).join(''));h('d2',DAY.slice(4).map(li).join(''));
+const QZ=[
+ ['Đang ở f/4, 1/250, ISO 100 và đúng sáng. Bạn mở về f/2.8. Tốc độ phải là bao nhiêu?',['1/125','1/500','1/1000'],1,'f/4 sang f/2.8 là sáng gấp đôi, nên tốc độ phải nhanh gấp đôi.'],
+ ['Phông rất nét nhưng đứa trẻ đang chạy bị nhòe. Sửa gì?',['Bật VR','Tăng tốc độ lên 1/500','Khép khẩu'],1,'Chống rung chỉ giúp khi tay rung. Chủ thể chuyển động thì chỉ tốc độ cứu được.'],
+ ['Số nào cho phông mờ nhất?',['f/11','f/5.6','f/1.8'],2,'Số f nhỏ thì lỗ to, vùng nét mỏng, phông mờ.'],
+ ['Chụp cô dâu váy trắng ở chế độ A, ảnh ra xám. Làm gì?',['Bù +1','Bù −1','Giảm ISO'],0,'Máy kéo mọi thứ về xám trung bình. Cảnh trắng phải bù cộng.'],
+ ['Tối, đã f/1.8 và 1/60, vẫn thiếu một stop ở ISO 1600. Hợp lý nhất là?',['Hạ xuống 1/30 cầm tay','Tăng ISO lên 3200','Chụp tối rồi kéo sáng JPEG'],1,'D610 ở ISO 3200 vẫn rất ổn. Hạt sửa được, nhòe thì không.'],
+ ['Ống 85mm không chống rung, cầm tay chụp người đứng yên. Chậm nhất nên là?',['1/20','1/40','1/100'],2,'Lấy 1 chia tiêu cự, làm tròn lên cho chắc.'],
+ ['Trên D610 đang ở chế độ A, bánh xe nào đổi khẩu độ?',['Bánh trước','Bánh sau','Vòng chế độ'],0,'Bánh trước lo khẩu độ, bánh sau lo tốc độ. Có thể đảo ở Custom Setting f5.'],
+ ['Giữa trưa, chế độ A, f/1.8, ISO 100, tốc độ nhấp nháy. Nghĩa là gì?',['Thẻ đầy','Máy cần nhanh hơn 1/4000','Chưa lấy được nét'],1,'Đã chạm trần tốc độ. Khép khẩu tới khoảng f/2.8 hoặc vào bóng râm.']];
+h('quiz',QZ.map((q,n)=>`<fieldset data-q="${n}"><legend>${q[0]}</legend>${q[1].map((a,m)=>`<button type="button" data-a="${m}">${a}</button>`).join('')}<p aria-live="polite"></p></fieldset>`).join(''));
+let done=0,right=0;
+$('quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.closest('fieldset'),q=QZ[f.dataset.q],a=+b.dataset.a,bs=f.querySelectorAll('button');bs.forEach(x=>x.disabled=true);bs[q[2]].classList.add('r');if(a===q[2])right++;else b.classList.add('w');done++;f.querySelector('p').textContent=(a===q[2]?'Đúng. ':'Chưa đúng. ')+q[3];
+ $('score').textContent=done<8?`Đúng ${right} trên ${done} câu đã trả lời.`:right===8?'Đúng cả tám. Cầm máy ra ngoài thôi!':`Đúng ${right} trên 8. Đọc lại lời giải của những câu bị gạch, rồi thử lại với máy ảo.`};
+}
+</script>
+</body>
+</html>
