@@ -29,7 +29,7 @@ Không có `package.json`, không có bước build, không có bộ test. Phụ
 - Kiểm tra cấu hình mà không đăng: `npx wrangler deploy --dry-run`.
 - Đăng: push lên `main`. Cloudflare Workers Builds chạy `npx wrangler deploy`, lệnh build để trống. **Mỗi lần push `main` là cập nhật trang công khai**, nên hỏi Blu trước nếu chưa được bảo push.
 
-Tình trạng ngày 30/12/2026: lần deploy đầu bấm tay trên Cloudflare và thành công, trang công khai giống hệt file trong repo. Việc tự deploy khi push đã cấu hình nhưng chưa được kiểm chứng. Xem mục "Điều cần biết về Cloudflare" ở dưới.
+Tình trạng ngày 31/12/2026: tự deploy khi push `main` đã chạy thành công (commit `3e8141d`, mất khoảng 1 phút), trang công khai giống hệt file trong repo. Kết quả mỗi lần deploy hiện ở mục checks của commit trên GitHub. Xem mục "Điều cần biết về Cloudflare" ở dưới.
 
 ## Cấu trúc `public/index.html`
 
@@ -106,5 +106,4 @@ Bộ số trong công thức là kinh nghiệm chung. Mức rung tay và hạt t
 
 ## Việc còn mở
 
-- Kiểm chứng tự deploy ở lần push tiếp theo.
 - Nếu cần dùng nhánh phụ hoặc pull request: tìm nguyên nhân lỗi của `wrangler preview`.
